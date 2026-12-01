@@ -46,6 +46,9 @@ class ZnElement(RingElement):
     def __repr__(self):
         return str(self.value)  # damit print() den Wert lesbar ausgibt
 
+    def is_unit(self):
+        return self.fast_is_unit()
+
     def fast_is_unit(self):
         return gcd(self.value, self.n) == 1
 
@@ -53,3 +56,6 @@ class ZnElement(RingElement):
         if not self.fast_is_unit():
             raise ValueError("Das Element ist keine Einheit.")
         return ZnElement(pow(self.value, -1, self.n), self.n)
+
+    def __hash__(self) -> int:
+        return hash((self.n, self.value))

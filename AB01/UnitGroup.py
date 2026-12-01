@@ -15,6 +15,8 @@ class UnitGroup(AbelianGroup):
 
 class UnitGroupElement(AbelianGroupElement):
     def __init__(self, r):  # r ist ein RingElement und eine Einheit
+        if not r.is_unit():
+            raise ValueError("Keine Einheit!")
         self.r = r
 
     def multiply(self, other):
@@ -31,3 +33,6 @@ class UnitGroupElement(AbelianGroupElement):
 
     def __repr__(self):
         return str(self.r)  # damit print() den Wert lesbar ausgibt
+
+    def __hash__(self) -> int:
+        return hash(self.r)
