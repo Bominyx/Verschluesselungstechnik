@@ -17,7 +17,7 @@ class PolynomialRing(Ring):
         return Polynomial([self.R.zero(), self.R.one()], self.R)
 
     def enum(self):
-        raise ValueError("’R[x] ist unendlich und kann nicht aufgezaehlt werden.’")
+        raise ValueError("R[x] ist unendlich und kann nicht aufgezaehlt werden.")
 
     def enum_below_degree(self, n):
         # Alle Polynome vom Grad < n: n freie Koeffizienten (a_0, ..., a_{n-1}) aus R.
@@ -31,7 +31,7 @@ class Polynomial(RingElement):
         self.R = R
         while coeffs and coeffs[-1] == R.zero():
             coeffs = coeffs[:-1]  # fuehrende Nullen entfernen
-            self.coeffs = coeffs
+        self.coeffs = coeffs
 
     def degree(self):
         return len(self.coeffs) - 1  # das Nullpolynom bekommt den Grad-1
